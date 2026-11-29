@@ -1,0 +1,955 @@
+
+/* =========================================================
+   MAURICIO PORTFOLIO
+   THEME: INDIGO + ELECTRIC VIOLET
+   STYLE: FUTURISTIC PROFESSIONAL - NEON LUXURY
+   DJANGO HTML COMPATIBLE
+========================================================= */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   1. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --bg-main: #090817;
+    --bg-secondary: #100E25;
+    --bg-card: #17143B;
+    --bg-card-hover: #211B4D;
+
+    --indigo: #4338CA;
+    --indigo-light: #6366F1;
+
+    --violet: #8B5CF6;
+    --violet-light: #A855F7;
+    --neon-purple: #C084FC;
+
+    --lavender: #C4B5FD;
+    --white: #F8FAFC;
+    --silver: #A1A1AA;
+    --muted: #88839F;
+
+    --border: rgba(167, 139, 250, 0.20);
+    --border-hover: rgba(167, 139, 250, 0.55);
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        #4338CA 0%,
+        #8B5CF6 55%,
+        #C084FC 100%
+    );
+
+    --gradient-dark: linear-gradient(
+        135deg,
+        #090817,
+        #17143B,
+        #211342
+    );
+
+    --shadow-purple: 0 0 30px rgba(139, 92, 246, 0.22);
+    --shadow-hover: 0 10px 40px rgba(139, 92, 246, 0.30);
+
+    --radius: 18px;
+    --transition: all .35s ease;
+}
+
+/* =========================================================
+   2. GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-main);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--violet);
+    color: white;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 20px;
+}
+
+/* =========================================================
+   3. BACKGROUND EFFECT
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(67, 56, 202, .15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 35%,
+            rgba(168, 85, 247, .12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(139, 92, 246, .10),
+            transparent 40%
+        );
+}
+
+/* =========================================================
+   4. NAVBAR
+========================================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    padding: 15px 0;
+
+    background: rgba(9, 8, 23, .88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand,
+.navbar .navbar-brand {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+}
+
+.navbar-brand span {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--neon-purple);
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: var(--transition);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--border) !important;
+    color: var(--white) !important;
+    background: var(--bg-card) !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, .2);
+}
+
+/* =========================================================
+   5. GENERAL SECTIONS
+========================================================= */
+
+section {
+    position: relative;
+    padding: 100px 0;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.section-title span {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-subtitle {
+    max-width: 650px;
+    margin: 0 auto 50px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================================================
+   6. HERO SECTION
+========================================================= */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 40%,
+            rgba(139, 92, 246, .18),
+            transparent 45%
+        ),
+        var(--bg-main);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: clamp(19px, 3vw, 27px);
+    color: var(--lavender);
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--silver);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-image,
+.profile-image,
+.hero img {
+    border-radius: 28px;
+    border: 2px solid rgba(167, 139, 250, .4);
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, .2),
+        0 0 65px rgba(139, 92, 246, .12);
+    transition: var(--transition);
+}
+
+.hero-image:hover,
+.profile-image:hover,
+.hero img:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* =========================================================
+   7. BUTTONS
+========================================================= */
+
+.btn {
+    border-radius: 50px;
+    padding: 12px 27px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary,
+.btn-gradient {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    box-shadow: 0 5px 22px rgba(139, 92, 246, .25);
+}
+
+.btn-primary:hover,
+.btn-gradient:hover {
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, .45);
+}
+
+.btn-outline-primary,
+.btn-outline {
+    border: 1px solid var(--violet);
+    color: var(--lavender);
+    background: transparent;
+}
+
+.btn-outline-primary:hover,
+.btn-outline:hover {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   8. ABOUT SECTION
+========================================================= */
+
+.about {
+    background: rgba(23, 20, 59, .35);
+}
+
+.about p {
+    color: var(--silver);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about img {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-purple);
+}
+
+.about-card {
+    background: rgba(23, 20, 59, .75);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.about-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-5px);
+}
+
+/* =========================================================
+   9. SKILLS SECTION
+========================================================= */
+
+.skill-card,
+.skill-box {
+    height: 100%;
+    padding: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(23, 20, 59, .95),
+        rgba(16, 14, 37, .95)
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.skill-card:hover,
+.skill-box:hover {
+    transform: translateY(-8px);
+    border-color: var(--violet);
+    box-shadow: var(--shadow-purple);
+}
+
+.skill-card h5,
+.skill-box h5 {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.skill-card p,
+.skill-box p {
+    color: var(--muted);
+}
+
+.progress {
+    height: 9px;
+    background: #29234B;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--gradient-primary);
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(139, 92, 246, .5);
+}
+
+/* =========================================================
+   10. PROJECTS SECTION
+========================================================= */
+
+.project-card,
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-card:hover,
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+.project-card img,
+.card img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.project-card:hover img,
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.project-card .card-body,
+.card .card-body {
+    padding: 23px;
+}
+
+.project-card h5,
+.card h5,
+.card-title {
+    font-family: 'Outfit', sans-serif;
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.project-card p,
+.card-text {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.project-card .btn {
+    margin-top: 10px;
+}
+
+/* =========================================================
+   11. CONTACT SECTION
+========================================================= */
+
+.contact {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(139, 92, 246, .10),
+            transparent 65%
+        );
+}
+
+.contact-info,
+.contact-card {
+    height: 100%;
+    padding: 28px;
+    background: rgba(23, 20, 59, .8);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.contact-info:hover,
+.contact-card:hover {
+    border-color: var(--violet);
+    box-shadow: var(--shadow-purple);
+}
+
+.contact-info h5,
+.contact-card h5 {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.contact-info p,
+.contact-card p {
+    color: var(--silver);
+}
+
+/* =========================================================
+   12. FORM ELEMENTS
+========================================================= */
+
+.form-control,
+.form-select {
+    background: rgba(16, 14, 37, .9);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    transition: var(--transition);
+}
+
+.form-control::placeholder {
+    color: var(--muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--bg-secondary);
+    color: var(--white);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, .15);
+}
+
+.form-label {
+    color: var(--lavender);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-select option {
+    background: var(--bg-secondary);
+    color: var(--white);
+}
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+footer,
+.footer {
+    background: #070614;
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p,
+.footer p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+footer a,
+.footer a {
+    color: var(--lavender);
+}
+
+footer a:hover,
+.footer a:hover {
+    color: var(--neon-purple);
+}
+
+/* =========================================================
+   14. SOCIAL ICONS
+========================================================= */
+
+.social-links {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.social-links a {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(139, 92, 246, .12);
+    border: 1px solid var(--border);
+    color: var(--lavender);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: white;
+    background: var(--gradient-primary);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-purple);
+}
+
+/* =========================================================
+   15. BADGES AND TAGS
+========================================================= */
+
+.badge {
+    background: rgba(139, 92, 246, .15);
+    color: var(--lavender);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 13px;
+    margin: 4px;
+    border-radius: 30px;
+    background: rgba(139, 92, 246, .12);
+    color: var(--lavender);
+    border: 1px solid var(--border);
+    font-size: 12px;
+}
+
+/* =========================================================
+   16. ALERT MESSAGES
+========================================================= */
+
+.alert {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--white);
+}
+
+.alert-success {
+    border-color: rgba(34, 197, 94, .4);
+    background: rgba(34, 197, 94, .10);
+}
+
+.alert-danger {
+    border-color: rgba(239, 68, 68, .4);
+    background: rgba(239, 68, 68, .10);
+}
+
+.alert-warning {
+    border-color: rgba(234, 179, 8, .4);
+    background: rgba(234, 179, 8, .10);
+}
+
+/* =========================================================
+   17. TABLES
+========================================================= */
+
+.table {
+    color: var(--white);
+    border-color: var(--border);
+}
+
+.table thead th {
+    background: var(--bg-card);
+    color: var(--lavender);
+}
+
+.table tbody tr:hover {
+    background: rgba(139, 92, 246, .08);
+}
+
+/* =========================================================
+   18. ANIMATIONS
+========================================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 92, 246, .2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(139, 92, 246, .5);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.float-animation {
+    animation: float 4s ease-in-out infinite;
+}
+
+.glow-animation {
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.fade-in-up {
+    animation: fadeInUp .8s ease both;
+}
+
+/* =========================================================
+   19. UTILITY CLASSES
+========================================================= */
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.text-purple {
+    color: var(--violet-light) !important;
+}
+
+.text-lavender {
+    color: var(--lavender) !important;
+}
+
+.bg-indigo {
+    background: var(--bg-card) !important;
+}
+
+.bg-dark-purple {
+    background: var(--bg-secondary) !important;
+}
+
+.border-purple {
+    border: 1px solid var(--border) !important;
+}
+
+.shadow-purple {
+    box-shadow: var(--shadow-purple);
+}
+
+.glass {
+    background: rgba(23, 20, 59, .55);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+}
+
+/* =========================================================
+   20. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 991px) {
+
+    section {
+        padding: 75px 0;
+    }
+
+    .navbar-nav {
+        gap: 12px;
+        padding-top: 15px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 100px 0;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        max-width: 330px;
+        margin: 35px auto 0;
+    }
+}
+
+@media (max-width: 767px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .navbar-nav {
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 14px;
+        margin-bottom: 35px;
+    }
+
+    .project-card,
+    .skill-card,
+    .contact-card {
+        margin-bottom: 15px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero .btn {
+        display: inline-block;
+        margin: 5px 3px;
+        padding: 11px 19px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .about-card,
+    .skill-card,
+    .contact-card {
+        padding: 20px;
+    }
+}
+
+/* =========================================================
+   21. ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--neon-purple);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   END OF MAURICIO PORTFOLIO CSS
+========================================================= */
